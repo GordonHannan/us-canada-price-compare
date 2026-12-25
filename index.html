@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US ↔ Canada Price Compare</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>US ↔ Canada Price Compare</h1>
+
+  <section class="card">
+    <h2>Exchange rate</h2>
+    <label>1 USD =
+      <input id="rate" type="number" min="0" step="0.0001" inputmode="decimal"> CAD
+    </label>
+    <button id="refresh" type="button">Get latest rate</button>
+    <p id="rateStatus" class="muted"></p>
+  </section>
+
+  <section class="card">
+    <label class="switch">
+      <input id="taxOn" type="checkbox"> <span>Include sales tax</span>
+    </label>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>🇺🇸 United States</h2>
+      <label>Price (USD)
+        <input id="usPrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
+      </label>
+      <div class="tax">
+        <label>State
+          <select id="state"><option value="">— none —</option></select>
+        </label>
+        <label>Tax rate (%)
+          <input id="usTax" type="number" min="0" step="0.001" inputmode="decimal">
+        </label>
+        <p class="muted">State base rate only — edit to add city/county tax.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🇨🇦 Canada</h2>
+      <label>Price (CAD)
+        <input id="caPrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
+      </label>
+      <div class="tax">
+        <label>Province / territory
+          <select id="province"><option value="">— none —</option></select>
+        </label>
+        <label>Tax rate (%)
+          <input id="caTax" type="number" min="0" step="0.001" inputmode="decimal">
+        </label>
+        <p class="muted">Combined GST/HST + PST/QST.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="card" id="result" aria-live="polite"></section>
+</main>
+<script src="rates.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
