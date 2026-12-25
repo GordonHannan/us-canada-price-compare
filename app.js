@@ -18,8 +18,13 @@ function save() {
 }
 
 function load() {
-  let s = {};
-  try { s = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+  // First-visit defaults: Michigan vs Ontario, sales tax on.
+  let s = {
+    taxOn: true,
+    state: "MI", usTax: STATES.MI[1],
+    province: "ON", caTax: PROVINCES.ON[1],
+  };
+  try { s = { ...s, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
   for (const f of FIELDS) if (s[f] != null) $(f).value = s[f];
   $("taxOn").checked = !!s.taxOn;
   return s;
